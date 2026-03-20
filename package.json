@@ -1,0 +1,104 @@
+{
+  "name": "markdown-translator",
+  "displayName": "Markdown Translator",
+  "description": "Translate English content in Markdown files to Chinese while preserving formatting and code blocks",
+  "version": "1.0.0",
+  "publisher": "factorinvest",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:markdown-translator.translateFile",
+    "onCommand:markdown-translator.translateFolder"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdown-translator.translateFile",
+        "title": "翻译当前 Markdown 文件"
+      },
+      {
+        "command": "markdown-translator.translateFolder",
+        "title": "翻译文件夹中的所有 Markdown 文件"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "markdown-translator.translateFile",
+          "when": "resourceExtname == .md",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "markdown-translator.translateFolder",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Markdown Translator",
+      "properties": {
+        "markdown-translator.apiType": {
+          "type": "string",
+          "enum": [
+            "mymemory",
+            "baidu",
+            "youdao",
+            "google",
+            "deepl"
+          ],
+          "default": "mymemory",
+          "description": "选择翻译API类型。推荐使用 MyMemory（免费无需API Key）"
+        },
+        "markdown-translator.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "翻译API的App Key (百度/有道/DeepL)"
+        },
+        "markdown-translator.apiSecret": {
+          "type": "string",
+          "default": "",
+          "description": "翻译API的Secret Key (百度/有道需要)"
+        },
+        "markdown-translator.overwriteOriginal": {
+          "type": "boolean",
+          "default": false,
+          "description": "是否覆盖原文件(默认false，会创建_zh-CN.md新文件)"
+        },
+        "markdown-translator.createBackup": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否创建备份文件"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "14.x",
+    "@types/vscode": "^1.60.0",
+    "@typescript-eslint/eslint-plugin": "^4.26.0",
+    "@typescript-eslint/parser": "^4.26.0",
+    "eslint": "^7.27.0",
+    "sharp": "^0.34.5",
+    "typescript": "^4.3.2"
+  },
+  "dependencies": {
+    "axios": "^0.24.0"
+  }
+}

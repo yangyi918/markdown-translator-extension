@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- 背景圆 -->
+  <circle cx="64" cy="64" r="60" fill="#4A90D9"/>
+  
+  <!-- 文档形状 -->
+  <path d="M40 20 L75 20 L88 33 L88 108 L40 108 Z" fill="white" opacity="0.9"/>
+  <path d="M40 20 L75 20 L75 33 L40 33 Z" fill="#E8F4FD"/>
+  
+  <!-- 翻译符号 A->中 -->
+  <text x="50" y="70" font-family="Arial, sans-serif" font-size="24" fill="#4A90D9" font-weight="bold">A</text>
+  <text x="50" y="90" font-family="Arial, sans-serif" font-size="16" fill="#4A90D9">↓</text>
+  <text x="58" y="72" font-family="Arial, sans-serif" font-size="20" fill="#E74C3C" font-weight="bold">中</text>
+  
+  <!-- 箭头 -->
+  <path d="M50 45 L50 55 M45 50 L55 50" stroke="#4A90D9" stroke-width="3" stroke-linecap="round"/>
+</svg>
